@@ -1,0 +1,12 @@
+{
+  "version": "7.4.1",
+  "freesurfer_home": "/path/to/freesurfer",
+  "license": "/path/to/freesurfer/license.txt",
+  "fsaverage": "/path/to/verified/fsaverage",
+  "partition": "ykd",
+  "cpus": 48,
+  "memory_gib": 180,
+  "workers": 12,
+  "threads": 4,
+  "time": "7-00:00:00"
+}

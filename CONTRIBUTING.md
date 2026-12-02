@@ -1,0 +1,2 @@
+# Contributions
+Use feature branches and review changes through pull requests. Run synthetic tests, document schema changes, report affected files and compatibility, and record a compute-node pilot before claiming real deployment support. Do not commit participant-level data, MRI, derived measures, real QC images, licenses, paths containing personal identifiers, or credentials. Report a bug with a synthetic reproduction or an approved redacted log. Agree on ownership and code licensing before any public release.

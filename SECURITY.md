@@ -1,0 +1,2 @@
+# Data and safety policy
+Start with a private repository. Do not upload raw or derived participant data, real QC montages, internal paths, logs, credentials, or FreeSurfer license files. Do not rely on .gitignore as a privacy control: inspect staged files and PDF contents before pushing. Use read-only source directories and new run directories. GitHub Actions use only synthetic fixtures. No software license has been selected: research team approval and third-party attribution review are required before redistribution. FreeSurfer is separately licensed and not bundled.

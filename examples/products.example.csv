@@ -1,0 +1,2 @@
+dataset,site,subject_id,visit,path
+DEMO,SITE_A,00001,ses-01,/path/to/subjects/sub-demo01_ses-01
