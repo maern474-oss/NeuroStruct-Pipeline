@@ -21,3 +21,9 @@ runs/
 data/
 results/
 *.zip
+outputs/
+freeze/
+raw/
+derivatives/
+configs/site.local.json
+manifests/

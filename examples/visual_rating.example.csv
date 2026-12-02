@@ -1,0 +1,1 @@
+dataset,site,subject_id,visit,product_id,reviewer,review_date,raw_qc,mask_qc,white_qc,pial_qc,atlas_qc,aseg_qc,hemisphere,region,slice_or_view,issue_type,severity,evidence_path,notes,overall_visual_rating,adjudication,research_decision

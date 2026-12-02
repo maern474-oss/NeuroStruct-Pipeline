@@ -2,6 +2,8 @@
 # E-Shell: bash scripts/submit_recon.sh /absolute/run_dir
 set -euo pipefail
 : "${NEUROSTRUCT_PYTHON:=python3}"
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+export PYTHONPATH="$ROOT/code${PYTHONPATH:+:$PYTHONPATH}"
 RUN=$(realpath "$1")
 [ -s "$RUN/PLAN.json" ] || { echo 'Missing frozen plan'; exit 1; }
 [ ! -e "$RUN/RUN_STARTED" ] || { echo 'Already started'; exit 1; }

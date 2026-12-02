@@ -1,0 +1,297 @@
+﻿Stats_File,Kind,Metric,Unit,Description,Observed_Columns
+aseg.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+aseg.stats,Measure,BrainSegVol-to-eTIV,unitless,Ratio of BrainSegVol to eTIV,1
+aseg.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+aseg.stats,Measure,CerebralWhiteMatterVol,mm^3,Total cerebral white matter volume,1
+aseg.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+aseg.stats,Measure,MaskVol,mm^3,Mask Volume,1
+aseg.stats,Measure,MaskVol-to-eTIV,unitless,Ratio of MaskVol to eTIV,1
+aseg.stats,Measure,SubCortGrayVol,mm^3,Subcortical gray matter volume,1
+aseg.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+aseg.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+aseg.stats,Measure,SurfaceHoles,unitless,Total number of defect holes in surfaces prior to fixing,1
+aseg.stats,Measure,TotalGrayVol,mm^3,Total gray matter volume,1
+aseg.stats,Measure,VentricleChoroidVol,mm^3,Volume of ventricles and choroid plexus,1
+aseg.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+aseg.stats,Measure,lhCerebralWhiteMatterVol,mm^3,Left hemisphere cerebral white matter volume,1
+aseg.stats,Measure,lhCortexVol,mm^3,Left hemisphere cortical gray matter volume,1
+aseg.stats,Measure,lhSurfaceHoles,unitless,Number of defect holes in lh surfaces prior to fixing,1
+aseg.stats,Measure,rhCerebralWhiteMatterVol,mm^3,Right hemisphere cerebral white matter volume,1
+aseg.stats,Measure,rhCortexVol,mm^3,Right hemisphere cortical gray matter volume,1
+aseg.stats,Measure,rhSurfaceHoles,unitless,Number of defect holes in rh surfaces prior to fixing,1
+aseg.stats,Table,NVoxels,unitless,Number of Voxels,45
+aseg.stats,Table,Volume_mm3,mm^3,Volume,45
+aseg.stats,Table,normMax,MR,Intensity normMax,45
+aseg.stats,Table,normMean,MR,Intensity normMean,45
+aseg.stats,Table,normMin,MR,Intensity normMin,45
+aseg.stats,Table,normRange,MR,Intensity normRange,45
+aseg.stats,Table,normStdDev,MR,Intensity normStdDev,45
+brainvol.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+brainvol.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+brainvol.stats,Measure,BrainSegVolNotVentSurf,mm^3,Brain Segmentation Volume Without Ventricles from Surf,1
+brainvol.stats,Measure,CerebralWhiteMatterVol,mm^3,Total cerebral white matter volume,1
+brainvol.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+brainvol.stats,Measure,MaskVol,mm^3,Mask Volume,1
+brainvol.stats,Measure,SubCortGrayVol,mm^3,Subcortical gray matter volume,1
+brainvol.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+brainvol.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+brainvol.stats,Measure,SupraTentorialVolNotVentVox,mm^3,Supratentorial volume voxel count,1
+brainvol.stats,Measure,TotalGrayVol,mm^3,Total gray matter volume,1
+brainvol.stats,Measure,VentricleChoroidVol,mm^3,Volume of ventricles and choroid plexus,1
+brainvol.stats,Measure,lhCerebralWhiteMatterVol,mm^3,Left hemisphere cerebral white matter volume,1
+brainvol.stats,Measure,lhCortexVol,mm^3,Left hemisphere cortical gray matter volume,1
+brainvol.stats,Measure,rhCerebralWhiteMatterVol,mm^3,Right hemisphere cerebral white matter volume,1
+brainvol.stats,Measure,rhCortexVol,mm^3,Right hemisphere cortical gray matter volume,1
+lh.BA_exvivo.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+lh.BA_exvivo.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+lh.BA_exvivo.stats,Measure,BrainSegVolNotVentSurf,mm^3,Brain Segmentation Volume Without Ventricles from Surf,1
+lh.BA_exvivo.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+lh.BA_exvivo.stats,Measure,NumVert,unitless,Number of Vertices,1
+lh.BA_exvivo.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+lh.BA_exvivo.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+lh.BA_exvivo.stats,Measure,WhiteSurfArea,mm^2,White Surface Total Area,1
+lh.BA_exvivo.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+lh.BA_exvivo.stats,Table,CurvInd,unitless,Intrinsic Curvature Index,14
+lh.BA_exvivo.stats,Table,FoldInd,unitless,Folding Index,14
+lh.BA_exvivo.stats,Table,GausCurv,mm^-2,Integrated Rectified Gaussian Curvature,14
+lh.BA_exvivo.stats,Table,GrayVol,mm^3,Gray Matter Volume,14
+lh.BA_exvivo.stats,Table,MeanCurv,mm^-1,Integrated Rectified Mean Curvature,14
+lh.BA_exvivo.stats,Table,NumVert,unitless,Number of Vertices,14
+lh.BA_exvivo.stats,Table,SurfArea,mm^2,Surface Area,14
+lh.BA_exvivo.stats,Table,ThickAvg,mm,Average Thickness,14
+lh.BA_exvivo.stats,Table,ThickStd,mm,Thickness StdDev,14
+lh.BA_exvivo.thresh.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+lh.BA_exvivo.thresh.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+lh.BA_exvivo.thresh.stats,Measure,BrainSegVolNotVentSurf,mm^3,Brain Segmentation Volume Without Ventricles from Surf,1
+lh.BA_exvivo.thresh.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+lh.BA_exvivo.thresh.stats,Measure,NumVert,unitless,Number of Vertices,1
+lh.BA_exvivo.thresh.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+lh.BA_exvivo.thresh.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+lh.BA_exvivo.thresh.stats,Measure,WhiteSurfArea,mm^2,White Surface Total Area,1
+lh.BA_exvivo.thresh.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+lh.BA_exvivo.thresh.stats,Table,CurvInd,unitless,Intrinsic Curvature Index,14
+lh.BA_exvivo.thresh.stats,Table,FoldInd,unitless,Folding Index,14
+lh.BA_exvivo.thresh.stats,Table,GausCurv,mm^-2,Integrated Rectified Gaussian Curvature,14
+lh.BA_exvivo.thresh.stats,Table,GrayVol,mm^3,Gray Matter Volume,14
+lh.BA_exvivo.thresh.stats,Table,MeanCurv,mm^-1,Integrated Rectified Mean Curvature,14
+lh.BA_exvivo.thresh.stats,Table,NumVert,unitless,Number of Vertices,14
+lh.BA_exvivo.thresh.stats,Table,SurfArea,mm^2,Surface Area,14
+lh.BA_exvivo.thresh.stats,Table,ThickAvg,mm,Average Thickness,14
+lh.BA_exvivo.thresh.stats,Table,ThickStd,mm,Thickness StdDev,14
+lh.aparc.DKTatlas.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+lh.aparc.DKTatlas.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+lh.aparc.DKTatlas.stats,Measure,BrainSegVolNotVentSurf,mm^3,Brain Segmentation Volume Without Ventricles from Surf,1
+lh.aparc.DKTatlas.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+lh.aparc.DKTatlas.stats,Measure,MeanThickness,mm,Mean Thickness,1
+lh.aparc.DKTatlas.stats,Measure,NumVert,unitless,Number of Vertices,1
+lh.aparc.DKTatlas.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+lh.aparc.DKTatlas.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+lh.aparc.DKTatlas.stats,Measure,WhiteSurfArea,mm^2,White Surface Total Area,1
+lh.aparc.DKTatlas.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+lh.aparc.DKTatlas.stats,Table,CurvInd,unitless,Intrinsic Curvature Index,31
+lh.aparc.DKTatlas.stats,Table,FoldInd,unitless,Folding Index,31
+lh.aparc.DKTatlas.stats,Table,GausCurv,mm^-2,Integrated Rectified Gaussian Curvature,31
+lh.aparc.DKTatlas.stats,Table,GrayVol,mm^3,Gray Matter Volume,31
+lh.aparc.DKTatlas.stats,Table,MeanCurv,mm^-1,Integrated Rectified Mean Curvature,31
+lh.aparc.DKTatlas.stats,Table,NumVert,unitless,Number of Vertices,31
+lh.aparc.DKTatlas.stats,Table,SurfArea,mm^2,Surface Area,31
+lh.aparc.DKTatlas.stats,Table,ThickAvg,mm,Average Thickness,31
+lh.aparc.DKTatlas.stats,Table,ThickStd,mm,Thickness StdDev,31
+lh.aparc.a2009s.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+lh.aparc.a2009s.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+lh.aparc.a2009s.stats,Measure,BrainSegVolNotVentSurf,mm^3,Brain Segmentation Volume Without Ventricles from Surf,1
+lh.aparc.a2009s.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+lh.aparc.a2009s.stats,Measure,MeanThickness,mm,Mean Thickness,1
+lh.aparc.a2009s.stats,Measure,NumVert,unitless,Number of Vertices,1
+lh.aparc.a2009s.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+lh.aparc.a2009s.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+lh.aparc.a2009s.stats,Measure,WhiteSurfArea,mm^2,White Surface Total Area,1
+lh.aparc.a2009s.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+lh.aparc.a2009s.stats,Table,CurvInd,unitless,Intrinsic Curvature Index,74
+lh.aparc.a2009s.stats,Table,FoldInd,unitless,Folding Index,74
+lh.aparc.a2009s.stats,Table,GausCurv,mm^-2,Integrated Rectified Gaussian Curvature,74
+lh.aparc.a2009s.stats,Table,GrayVol,mm^3,Gray Matter Volume,74
+lh.aparc.a2009s.stats,Table,MeanCurv,mm^-1,Integrated Rectified Mean Curvature,74
+lh.aparc.a2009s.stats,Table,NumVert,unitless,Number of Vertices,74
+lh.aparc.a2009s.stats,Table,SurfArea,mm^2,Surface Area,74
+lh.aparc.a2009s.stats,Table,ThickAvg,mm,Average Thickness,74
+lh.aparc.a2009s.stats,Table,ThickStd,mm,Thickness StdDev,74
+lh.aparc.pial.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+lh.aparc.pial.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+lh.aparc.pial.stats,Measure,BrainSegVolNotVentSurf,mm^3,Brain Segmentation Volume Without Ventricles from Surf,1
+lh.aparc.pial.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+lh.aparc.pial.stats,Measure,MeanThickness,mm,Mean Thickness,1
+lh.aparc.pial.stats,Measure,NumVert,unitless,Number of Vertices,1
+lh.aparc.pial.stats,Measure,PialSurfArea,mm^2,Pial Surface Total Area,1
+lh.aparc.pial.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+lh.aparc.pial.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+lh.aparc.pial.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+lh.aparc.pial.stats,Table,CurvInd,unitless,Intrinsic Curvature Index,34
+lh.aparc.pial.stats,Table,FoldInd,unitless,Folding Index,34
+lh.aparc.pial.stats,Table,GausCurv,mm^-2,Integrated Rectified Gaussian Curvature,34
+lh.aparc.pial.stats,Table,GrayVol,mm^3,Gray Matter Volume,34
+lh.aparc.pial.stats,Table,MeanCurv,mm^-1,Integrated Rectified Mean Curvature,34
+lh.aparc.pial.stats,Table,NumVert,unitless,Number of Vertices,34
+lh.aparc.pial.stats,Table,SurfArea,mm^2,Surface Area,34
+lh.aparc.pial.stats,Table,ThickAvg,mm,Average Thickness,34
+lh.aparc.pial.stats,Table,ThickStd,mm,Thickness StdDev,34
+lh.aparc.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+lh.aparc.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+lh.aparc.stats,Measure,BrainSegVolNotVentSurf,mm^3,Brain Segmentation Volume Without Ventricles from Surf,1
+lh.aparc.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+lh.aparc.stats,Measure,MeanThickness,mm,Mean Thickness,1
+lh.aparc.stats,Measure,NumVert,unitless,Number of Vertices,1
+lh.aparc.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+lh.aparc.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+lh.aparc.stats,Measure,WhiteSurfArea,mm^2,White Surface Total Area,1
+lh.aparc.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+lh.aparc.stats,Table,CurvInd,unitless,Intrinsic Curvature Index,34
+lh.aparc.stats,Table,FoldInd,unitless,Folding Index,34
+lh.aparc.stats,Table,GausCurv,mm^-2,Integrated Rectified Gaussian Curvature,34
+lh.aparc.stats,Table,GrayVol,mm^3,Gray Matter Volume,34
+lh.aparc.stats,Table,MeanCurv,mm^-1,Integrated Rectified Mean Curvature,34
+lh.aparc.stats,Table,NumVert,unitless,Number of Vertices,34
+lh.aparc.stats,Table,SurfArea,mm^2,Surface Area,34
+lh.aparc.stats,Table,ThickAvg,mm,Average Thickness,34
+lh.aparc.stats,Table,ThickStd,mm,Thickness StdDev,34
+lh.w-g.pct.stats,Table,Area_mm2,mm^2,Area,35
+lh.w-g.pct.stats,Table,Max,unknown,Intensity Max,35
+lh.w-g.pct.stats,Table,Mean,unknown,Intensity Mean,35
+lh.w-g.pct.stats,Table,Min,unknown,Intensity Min,35
+lh.w-g.pct.stats,Table,NVertices,unitless,Number of Vertices,35
+lh.w-g.pct.stats,Table,Range,unknown,Intensity Range,35
+lh.w-g.pct.stats,Table,SNR,unitless,Intensity SNR,35
+lh.w-g.pct.stats,Table,StdDev,unknown,Intensity StdDev,35
+rh.BA_exvivo.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+rh.BA_exvivo.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+rh.BA_exvivo.stats,Measure,BrainSegVolNotVentSurf,mm^3,Brain Segmentation Volume Without Ventricles from Surf,1
+rh.BA_exvivo.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+rh.BA_exvivo.stats,Measure,NumVert,unitless,Number of Vertices,1
+rh.BA_exvivo.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+rh.BA_exvivo.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+rh.BA_exvivo.stats,Measure,WhiteSurfArea,mm^2,White Surface Total Area,1
+rh.BA_exvivo.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+rh.BA_exvivo.stats,Table,CurvInd,unitless,Intrinsic Curvature Index,14
+rh.BA_exvivo.stats,Table,FoldInd,unitless,Folding Index,14
+rh.BA_exvivo.stats,Table,GausCurv,mm^-2,Integrated Rectified Gaussian Curvature,14
+rh.BA_exvivo.stats,Table,GrayVol,mm^3,Gray Matter Volume,14
+rh.BA_exvivo.stats,Table,MeanCurv,mm^-1,Integrated Rectified Mean Curvature,14
+rh.BA_exvivo.stats,Table,NumVert,unitless,Number of Vertices,14
+rh.BA_exvivo.stats,Table,SurfArea,mm^2,Surface Area,14
+rh.BA_exvivo.stats,Table,ThickAvg,mm,Average Thickness,14
+rh.BA_exvivo.stats,Table,ThickStd,mm,Thickness StdDev,14
+rh.BA_exvivo.thresh.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+rh.BA_exvivo.thresh.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+rh.BA_exvivo.thresh.stats,Measure,BrainSegVolNotVentSurf,mm^3,Brain Segmentation Volume Without Ventricles from Surf,1
+rh.BA_exvivo.thresh.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+rh.BA_exvivo.thresh.stats,Measure,NumVert,unitless,Number of Vertices,1
+rh.BA_exvivo.thresh.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+rh.BA_exvivo.thresh.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+rh.BA_exvivo.thresh.stats,Measure,WhiteSurfArea,mm^2,White Surface Total Area,1
+rh.BA_exvivo.thresh.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+rh.BA_exvivo.thresh.stats,Table,CurvInd,unitless,Intrinsic Curvature Index,14
+rh.BA_exvivo.thresh.stats,Table,FoldInd,unitless,Folding Index,14
+rh.BA_exvivo.thresh.stats,Table,GausCurv,mm^-2,Integrated Rectified Gaussian Curvature,14
+rh.BA_exvivo.thresh.stats,Table,GrayVol,mm^3,Gray Matter Volume,14
+rh.BA_exvivo.thresh.stats,Table,MeanCurv,mm^-1,Integrated Rectified Mean Curvature,14
+rh.BA_exvivo.thresh.stats,Table,NumVert,unitless,Number of Vertices,14
+rh.BA_exvivo.thresh.stats,Table,SurfArea,mm^2,Surface Area,14
+rh.BA_exvivo.thresh.stats,Table,ThickAvg,mm,Average Thickness,14
+rh.BA_exvivo.thresh.stats,Table,ThickStd,mm,Thickness StdDev,14
+rh.aparc.DKTatlas.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+rh.aparc.DKTatlas.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+rh.aparc.DKTatlas.stats,Measure,BrainSegVolNotVentSurf,mm^3,Brain Segmentation Volume Without Ventricles from Surf,1
+rh.aparc.DKTatlas.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+rh.aparc.DKTatlas.stats,Measure,MeanThickness,mm,Mean Thickness,1
+rh.aparc.DKTatlas.stats,Measure,NumVert,unitless,Number of Vertices,1
+rh.aparc.DKTatlas.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+rh.aparc.DKTatlas.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+rh.aparc.DKTatlas.stats,Measure,WhiteSurfArea,mm^2,White Surface Total Area,1
+rh.aparc.DKTatlas.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+rh.aparc.DKTatlas.stats,Table,CurvInd,unitless,Intrinsic Curvature Index,32
+rh.aparc.DKTatlas.stats,Table,FoldInd,unitless,Folding Index,32
+rh.aparc.DKTatlas.stats,Table,GausCurv,mm^-2,Integrated Rectified Gaussian Curvature,32
+rh.aparc.DKTatlas.stats,Table,GrayVol,mm^3,Gray Matter Volume,32
+rh.aparc.DKTatlas.stats,Table,MeanCurv,mm^-1,Integrated Rectified Mean Curvature,32
+rh.aparc.DKTatlas.stats,Table,NumVert,unitless,Number of Vertices,32
+rh.aparc.DKTatlas.stats,Table,SurfArea,mm^2,Surface Area,32
+rh.aparc.DKTatlas.stats,Table,ThickAvg,mm,Average Thickness,32
+rh.aparc.DKTatlas.stats,Table,ThickStd,mm,Thickness StdDev,32
+rh.aparc.a2009s.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+rh.aparc.a2009s.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+rh.aparc.a2009s.stats,Measure,BrainSegVolNotVentSurf,mm^3,Brain Segmentation Volume Without Ventricles from Surf,1
+rh.aparc.a2009s.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+rh.aparc.a2009s.stats,Measure,MeanThickness,mm,Mean Thickness,1
+rh.aparc.a2009s.stats,Measure,NumVert,unitless,Number of Vertices,1
+rh.aparc.a2009s.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+rh.aparc.a2009s.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+rh.aparc.a2009s.stats,Measure,WhiteSurfArea,mm^2,White Surface Total Area,1
+rh.aparc.a2009s.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+rh.aparc.a2009s.stats,Table,CurvInd,unitless,Intrinsic Curvature Index,74
+rh.aparc.a2009s.stats,Table,FoldInd,unitless,Folding Index,74
+rh.aparc.a2009s.stats,Table,GausCurv,mm^-2,Integrated Rectified Gaussian Curvature,74
+rh.aparc.a2009s.stats,Table,GrayVol,mm^3,Gray Matter Volume,74
+rh.aparc.a2009s.stats,Table,MeanCurv,mm^-1,Integrated Rectified Mean Curvature,74
+rh.aparc.a2009s.stats,Table,NumVert,unitless,Number of Vertices,74
+rh.aparc.a2009s.stats,Table,SurfArea,mm^2,Surface Area,74
+rh.aparc.a2009s.stats,Table,ThickAvg,mm,Average Thickness,74
+rh.aparc.a2009s.stats,Table,ThickStd,mm,Thickness StdDev,74
+rh.aparc.pial.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+rh.aparc.pial.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+rh.aparc.pial.stats,Measure,BrainSegVolNotVentSurf,mm^3,Brain Segmentation Volume Without Ventricles from Surf,1
+rh.aparc.pial.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+rh.aparc.pial.stats,Measure,MeanThickness,mm,Mean Thickness,1
+rh.aparc.pial.stats,Measure,NumVert,unitless,Number of Vertices,1
+rh.aparc.pial.stats,Measure,PialSurfArea,mm^2,Pial Surface Total Area,1
+rh.aparc.pial.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+rh.aparc.pial.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+rh.aparc.pial.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+rh.aparc.pial.stats,Table,CurvInd,unitless,Intrinsic Curvature Index,34
+rh.aparc.pial.stats,Table,FoldInd,unitless,Folding Index,34
+rh.aparc.pial.stats,Table,GausCurv,mm^-2,Integrated Rectified Gaussian Curvature,34
+rh.aparc.pial.stats,Table,GrayVol,mm^3,Gray Matter Volume,34
+rh.aparc.pial.stats,Table,MeanCurv,mm^-1,Integrated Rectified Mean Curvature,34
+rh.aparc.pial.stats,Table,NumVert,unitless,Number of Vertices,34
+rh.aparc.pial.stats,Table,SurfArea,mm^2,Surface Area,34
+rh.aparc.pial.stats,Table,ThickAvg,mm,Average Thickness,34
+rh.aparc.pial.stats,Table,ThickStd,mm,Thickness StdDev,34
+rh.aparc.stats,Measure,BrainSegVol,mm^3,Brain Segmentation Volume,1
+rh.aparc.stats,Measure,BrainSegVolNotVent,mm^3,Brain Segmentation Volume Without Ventricles,1
+rh.aparc.stats,Measure,BrainSegVolNotVentSurf,mm^3,Brain Segmentation Volume Without Ventricles from Surf,1
+rh.aparc.stats,Measure,CortexVol,mm^3,Total cortical gray matter volume,1
+rh.aparc.stats,Measure,MeanThickness,mm,Mean Thickness,1
+rh.aparc.stats,Measure,NumVert,unitless,Number of Vertices,1
+rh.aparc.stats,Measure,SupraTentorialVol,mm^3,Supratentorial volume,1
+rh.aparc.stats,Measure,SupraTentorialVolNotVent,mm^3,Supratentorial volume,1
+rh.aparc.stats,Measure,WhiteSurfArea,mm^2,White Surface Total Area,1
+rh.aparc.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+rh.aparc.stats,Table,CurvInd,unitless,Intrinsic Curvature Index,34
+rh.aparc.stats,Table,FoldInd,unitless,Folding Index,34
+rh.aparc.stats,Table,GausCurv,mm^-2,Integrated Rectified Gaussian Curvature,34
+rh.aparc.stats,Table,GrayVol,mm^3,Gray Matter Volume,34
+rh.aparc.stats,Table,MeanCurv,mm^-1,Integrated Rectified Mean Curvature,34
+rh.aparc.stats,Table,NumVert,unitless,Number of Vertices,34
+rh.aparc.stats,Table,SurfArea,mm^2,Surface Area,34
+rh.aparc.stats,Table,ThickAvg,mm,Average Thickness,34
+rh.aparc.stats,Table,ThickStd,mm,Thickness StdDev,34
+rh.w-g.pct.stats,Table,Area_mm2,mm^2,Area,35
+rh.w-g.pct.stats,Table,Max,unknown,Intensity Max,35
+rh.w-g.pct.stats,Table,Mean,unknown,Intensity Mean,35
+rh.w-g.pct.stats,Table,Min,unknown,Intensity Min,35
+rh.w-g.pct.stats,Table,NVertices,unitless,Number of Vertices,35
+rh.w-g.pct.stats,Table,Range,unknown,Intensity Range,35
+rh.w-g.pct.stats,Table,SNR,unitless,Intensity SNR,35
+rh.w-g.pct.stats,Table,StdDev,unknown,Intensity StdDev,35
+wmparc.stats,Measure,CerebralWhiteMatterVol,mm^3,Total cerebral white matter volume,1
+wmparc.stats,Measure,MaskVol,mm^3,Mask Volume,1
+wmparc.stats,Measure,VentricleChoroidVol,mm^3,Volume of ventricles and choroid plexus,1
+wmparc.stats,Measure,eTIV,mm^3,Estimated Total Intracranial Volume,1
+wmparc.stats,Measure,lhCerebralWhiteMatterVol,mm^3,Left hemisphere cerebral white matter volume,1
+wmparc.stats,Measure,rhCerebralWhiteMatterVol,mm^3,Right hemisphere cerebral white matter volume,1
+wmparc.stats,Table,NVoxels,unitless,Number of Voxels,70
+wmparc.stats,Table,Volume_mm3,mm^3,Volume,70
+wmparc.stats,Table,normMax,MR,Intensity normMax,70
+wmparc.stats,Table,normMean,MR,Intensity normMean,70
+wmparc.stats,Table,normMin,MR,Intensity normMin,70
+wmparc.stats,Table,normRange,MR,Intensity normRange,70
+wmparc.stats,Table,normStdDev,MR,Intensity normStdDev,70

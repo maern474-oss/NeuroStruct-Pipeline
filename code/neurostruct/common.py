@@ -7,9 +7,14 @@ SAFE = re.compile(r'^[A-Za-z0-9][A-Za-z0-9_.-]*$')
 def read_csv(path, required):
     with open(path, encoding='utf-8-sig', newline='') as f:
         reader = csv.DictReader(f)
-        if not set(required) <= set(reader.fieldnames or []):
+        headers=reader.fieldnames or []
+        if not headers or any(not h or h!=h.strip() for h in headers) or len(headers)!=len(set(headers)):
+            raise ValueError('Empty, duplicate or padded CSV header')
+        if not set(required) <= set(headers):
             raise ValueError(f'Missing columns: {set(required)-set(reader.fieldnames or [])}')
         rows = list(reader)
+        if any(None in r or any(v is None for v in r.values()) for r in rows):
+            raise ValueError('CSV row width mismatch')
     if not rows: raise ValueError('Empty manifest')
     return rows
 
@@ -25,6 +30,7 @@ def read_products(path):
     rows=read_csv(path,['dataset','site','subject_id','visit','path']); seen=set(); keys=set()
     for r in rows:
         for k in ('dataset','site','subject_id','visit'): token(r[k])
+        if not r['path'].strip(): raise ValueError('Empty product path')
         p=Path(r['path']).expanduser(); p=p if p.is_absolute() else Path(path).resolve().parent/p
         p=p.resolve(strict=True); token(p.name)
         if not p.is_dir(): raise ValueError(f'Not a directory: {p}')

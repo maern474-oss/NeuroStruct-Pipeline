@@ -22,6 +22,10 @@ def main():
         if (finite(r.get('Log_Topology_Failure_Warnings')) or 0)>0:flags[k].append('HISTORICAL_TOPOLOGY_FAILURE')
         for field in ('LH_PreFix_Euler','RH_PreFix_Euler','Log_Max_Defect_Vertices'):
             if finite(r.get(field)) is None:flags[k].append('MISSING_'+field)
+        for field in ('LH_White_Euler','RH_White_Euler'):
+            x=finite(r.get(field))
+            if x is None:flags[k].append('MISSING_'+field)
+            elif x!=2:flags[k].append('FINAL_EULER_REVIEW_'+field)
         if r.get('Done_Marker')!='YES' or r.get('Log_Last_Terminal')!='SUCCESS':flags[k].append('COMPLETION_REVIEW')
         if r.get('Critical_File_Issues') not in (None,'','NA'):flags[k].append('CRITICAL_FILE_REVIEW')
     if a.thickness:

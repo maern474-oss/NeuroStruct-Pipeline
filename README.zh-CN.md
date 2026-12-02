@@ -1,8 +1,8 @@
 # NeuroStruct-Pipeline｜结构脑影像科研工具库
 
-[English README](README.md) · [操作手册 PDF](docs/operations_zh.pdf) · [指标词典与目视 QC 手册 PDF](docs/metrics_qc_zh.pdf)
+[English README](README.md) · [操作手册 PDF](docs/操作手册.pdf) · [指标与原理手册 PDF](docs/指标与原理手册.pdf) · [目视 QC 手册 PDF](docs/目视QC手册.pdf)
 
-目标：从原始结构 MRI 到可追溯的科研形态学数据库。第一版基于真实 ABIDE I/II 与 FreeSurfer 7.4.1 的实践，统一输入清单、参数、执行、验收与结果留痕。**当前是 0.1.0-alpha.1 实验版本，不是生产环境替代版。** 历史运行脚本与结果不改；新版本需要计算节点试运行和人工 QC。
+目标：从原始结构 MRI 到可追溯的科研形态学数据库。第一版基于真实 ABIDE I/II 与 FreeSurfer 7.4.1 的实践，统一输入清单、参数、执行、验收与结果留痕。**当前是 0.1.0-alpha.3 实验版本，不是生产环境替代版。** 历史运行脚本与结果不改；新版本需要计算节点试运行和人工 QC。
 
 ## 模块
 
@@ -23,9 +23,10 @@
 ```bash
 export PATH=/opt/gridview/slurm/bin:$PATH
 export NEUROSTRUCT_PYTHON=/path/to/your/python
-export PYTHONPATH="$PWD/src${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH="$PWD/code${PYTHONPATH:+:$PYTHONPATH}"
 # 可不安装包；后续用该 Python 直接运行 CLI。
 "$NEUROSTRUCT_PYTHON" -m neurostruct.cli --help
+mkdir -p manifests runs outputs
 cp configs/gridview.example.json configs/site.local.json
 # 按实际情况编辑配置与任务清单。示例的路径并不真实存在。
 "$NEUROSTRUCT_PYTHON" -m neurostruct.cli doctor --config configs/site.local.json
@@ -43,3 +44,7 @@ bash scripts/submit_recon.sh runs/recon01
 - 研究设计、ComBat、TD参考、SuStaIn、样本纳入及重复身份判定由各课题另行冻结。
 
 [字段规范](docs/SCHEMA.md) · [故障手册](docs/TROUBLESHOOTING.md) · [验证记录](docs/VALIDATION.md) · [限制](docs/LIMITATIONS.md) · [引用资料](docs/REFERENCES.md)
+
+## Source directory / 代码目录
+
+`code/neurostruct/` contains the Python package. The package name and CLI are unchanged. See the expanded step-by-step manuals in `docs/`. Teaching images are for restricted internal use; consult [figure sources](docs/FIGURE_SOURCES.md) before sharing. The [reference dictionary](docs/数据字典.csv) is distinct from the runtime Data_Dictionary.csv.

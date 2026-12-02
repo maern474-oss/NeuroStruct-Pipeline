@@ -1,6 +1,6 @@
 # NeuroStruct-Pipeline
 
-[中文 README](README.zh-CN.md) · [Operations manual (Chinese PDF)](docs/operations_zh.pdf) · [Metrics and visual QC handbook (Chinese PDF)](docs/metrics_qc_zh.pdf)
+[中文 README](README.zh-CN.md) · [Operations manual (Chinese PDF)](docs/操作手册.pdf) · [Metrics and principles (Chinese PDF)](docs/指标与原理手册.pdf) · [Visual QC (Chinese PDF)](docs/目视QC手册.pdf)
 
 **An experimental, manifest-driven structural MRI workflow for a research lab.** Reuses the extraction and rendering logic from a real ABIDE I/II FreeSurfer 7.4.1 project, while separating dataset identities, environment settings, and study-specific decisions. The portable alpha is not a scientifically validated pipeline. Do not replace an ongoing production job with this version without a compute-node pilot.
 
@@ -19,10 +19,11 @@
 
 ## Install and run
 
-Python 3.9+ (3.12 preferred), FreeSurfer 7.4.1 separately installed and licensed, and NumPy/Matplotlib for rendering. The extractor is standard-library only. Use a virtual environment or the lab's existing environment. If offline, install from an approved wheel cache or run with `PYTHONPATH=$PWD/src` and `python -m neurostruct.cli`.
+Python 3.9+ (3.12 preferred), FreeSurfer 7.4.1 separately installed and licensed, and NumPy/Matplotlib for rendering. The extractor is standard-library only. Use a virtual environment or the lab's existing environment. If offline, install from an approved wheel cache or run with `PYTHONPATH=$PWD/code` and `python -m neurostruct.cli`.
 
 ```bash
 python -m pip install -e '.[qc]'
+mkdir -p manifests runs outputs
 cp configs/gridview.example.json configs/site.local.json
 # Edit paths, resources and reviewed task manifest; do not commit local files.
 neurostruct doctor --config configs/site.local.json
@@ -44,3 +45,7 @@ neurostruct database --metrics runs/stats01/DEMO/DK68_Thickness.csv --phenotype 
 ```
 
 See [validation](docs/VALIDATION.md), [known limits](docs/LIMITATIONS.md), [data formats](docs/SCHEMA.md), [troubleshooting](docs/TROUBLESHOOTING.md), and [references](docs/REFERENCES.md). Actual scanner images, identities, raw stats, and lab paths stay in approved storage. No release license has been granted yet. Use a private repository until the group approves governance and licensing.
+
+## Source directory / 代码目录
+
+`code/neurostruct/` contains the Python package. The package name and CLI are unchanged. See the expanded step-by-step manuals in `docs/`. Teaching images are for restricted internal use; consult [figure sources](docs/FIGURE_SOURCES.md) before sharing. The [reference dictionary](docs/数据字典.csv) is distinct from the runtime Data_Dictionary.csv.

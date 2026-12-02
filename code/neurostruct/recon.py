@@ -5,7 +5,7 @@ from pathlib import Path
 from .common import read_csv,token,new_output,sha256,write_csv
 from .extract_stats import DK
 
-REQUIRED=['mri/aparc+aseg.mgz','mri/T1.mgz','mri/brainmask.mgz']+[f'surf/{h}.{s}' for h in ('lh','rh') for s in ('white','pial')]+[f'label/{h}.aparc.annot' for h in ('lh','rh')]+[f'stats/{h}.aparc.stats' for h in ('lh','rh')]
+REQUIRED=['mri/aparc+aseg.mgz','mri/T1.mgz','mri/brainmask.mgz','mri/orig.mgz','mri/aseg.mgz','mri/wm.mgz','stats/aseg.stats']+[f'surf/{h}.{s}' for h in ('lh','rh') for s in ('white','pial')]+[f'surf/{h}.thickness' for h in ('lh','rh')]+[f'label/{h}.aparc.annot' for h in ('lh','rh')]+[f'stats/{h}.aparc.stats' for h in ('lh','rh')]
 
 def validate(p):
     p=Path(p); reasons=[]
@@ -53,11 +53,11 @@ def env(c):
     e=os.environ.copy();e.update(FREESURFER_HOME=c['freesurfer_home'],FS_LICENSE=c['license'],OMP_NUM_THREADS=str(c['threads']),ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS=str(c['threads']),OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1')
     cmd=['bash','-c','source "$FREESURFER_HOME/SetUpFreeSurfer.sh" >/dev/null && env -0']
     r=subprocess.run(cmd,env=e,check=True,stdout=subprocess.PIPE)
-    e.update(dict(x.split('=',1) for x in r.stdout.decode().split('\0') if '=' in x));e['FS_LICENSE']=c['license'];return e
+    e.update(dict(x.split('=',1) for x in r.stdout.decode().split('\0') if '=' in x));e.update(FS_LICENSE=c['license'],OMP_NUM_THREADS=str(c['threads']),ITK_GLOBAL_DEFAULT_NUMBER_OF_THREADS=str(c['threads']),OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1');return e
 
 def doctor(c):
-    e=env(c);r=subprocess.run(['recon-all','-version'],env=e,check=True,capture_output=True,text=True);version=r.stdout+r.stderr
-    if '7.4.1' not in version:raise ValueError('Unexpected FreeSurfer version: '+version)
+    e=env(c);r=subprocess.run([str(Path(c['freesurfer_home'])/'bin/recon-all'),'-version'],env=e,check=True,capture_output=True,text=True);version=r.stdout+r.stderr
+    if not __import__('re').search(r'(?<![\d.])7\.4\.1(?![\d.])',version):raise ValueError('Unexpected FreeSurfer version: '+version)
     print(version.strip());print('Template and CPU configuration checked; run compute-node pilot before full reconstruction.')
     return e
 
@@ -88,7 +88,7 @@ def run(path,local):
     if hasattr(os,'sched_getaffinity') and c['workers']*c['threads']>len(os.sched_getaffinity(0)):raise ValueError('Not enough allocated CPUs')
     e=doctor(c); (root/'RUN_STARTED').open('x').close(); subjects=root/'subjects';subjects.mkdir(); (subjects/'fsaverage').symlink_to(c['fsaverage'],target_is_directory=True);logs=root/'logs';logs.mkdir()
     def one(r):
-        name=r['product_id']; start=time.monotonic();ret=-1;issues=[];cmd=['recon-all','-sd',str(subjects),'-s',name]
+        name=r['product_id']; start=time.monotonic();ret=-1;issues=[];cmd=[str(Path(c['freesurfer_home'])/'bin/recon-all'),'-sd',str(subjects),'-s',name]
         try:
             for i in r['inputs']:
                 if sha256(i['path'])!=i['sha256']:raise ValueError('Input changed: '+i['path'])

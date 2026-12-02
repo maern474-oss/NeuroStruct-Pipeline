@@ -86,3 +86,55 @@ def test_mesh_geometry():
     v.imports();tri=np.array([[[0.,0.,-1.],[2.,0.,1.],[0.,2.,1.]]]);segments=v.cut_segments(tri,2,0)
     assert segments.shape==(1,2,2);assert {tuple(a) for a in segments[0]}=={(1.,0.),(0.,1.)}
     arr=np.arange(24).reshape(2,3,4);aff=np.diag([-1.,1.,1.,1.]);x,m,sp,obl=v.canonical((arr,aff,np.eye(4)));assert np.array_equal(x,arr[::-1,:,:]) and obl==0
+
+
+def test_csv_malformed(tmp_path):
+    from neurostruct.common import read_csv
+    f=tmp_path/'bad.csv'
+    for content in ('a,a\n1,2\n','a,b\n1\n','a,b\n1,2,3\n'):
+        f.write_text(content)
+        with pytest.raises(ValueError):read_csv(f,['a'])
+
+def test_qc_identity_mismatch(tmp_path):
+    from neurostruct.visual_qc import discover
+    p=tmp_path/'product';p.mkdir();m=tmp_path/'products.csv';q=tmp_path/'qc.csv'
+    csv_write(m,[dict(dataset='D',site='S',subject_id='001',visit='V',path=str(p))])
+    csv_write(q,[dict(Product_Path=str(p),Subject_ID='002')])
+    with pytest.raises(ValueError,match='disagrees'):discover(m,[q])
+
+def test_validate_missing_aseg(tmp_path):
+    p=make_product(tmp_path/'p');assert not validate(p)
+    (p/'mri/aseg.mgz').unlink();assert 'missing_or_empty:mri/aseg.mgz' in validate(p)
+
+def test_database_rejects_already_linked(tmp_path):
+    m=tmp_path/'m.csv';q=tmp_path/'p.csv'
+    csv_write(m,[dict(Dataset='D',Site='S',Subject_ID='001',Visit='V',Product_Name='p',Product_Path='p',research_decision='PASS')])
+    csv_write(q,[dict(dataset='D',site='S',subject_id='001',visit='V')])
+    r=subprocess.run([sys.executable,'-m','neurostruct.cli','database','--metrics',str(m),'--phenotype',str(q),'--output',str(tmp_path/'out.csv')],capture_output=True,text=True)
+    assert r.returncode!=0 and 'already exist' in r.stderr and not (tmp_path/'out.csv').exists()
+
+
+def test_visual_qc_end_to_end(tmp_path):
+    import numpy as np
+    p=tmp_path/'source'/'synthetic';p.mkdir(parents=True)
+    for d in ('mri','surf','label','scripts'):(p/d).mkdir()
+    n=32; xyz=np.indices((n,n,n));r=np.sqrt(((xyz-15.5)**2).sum(axis=0));intensity=np.where(r<14,100+np.maximum(0,14-r)*4,0).astype(np.uint8)
+    mask=np.where(r<12,100,0).astype(np.uint8);parc=np.where(r<12,1+ (xyz[0]>15),0).astype(np.uint8)
+    def mgh(path,array):
+        hdr=struct.pack('>7i',1,n,n,n,1,0,0)+struct.pack('>h',1)+struct.pack('>15f',1,1,1,1,0,0,0,1,0,0,0,1,0,0,0)
+        with gzip.open(path,'wb') as f:f.write(hdr.ljust(284,b'\0')+array.tobytes(order='F'))
+    for name,arr in [('T1',intensity),('orig',intensity),('brainmask',mask),('aparc+aseg',parc)]:mgh(p/'mri'/f'{name}.mgz',arr)
+    vertices=np.array([[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],float)
+    faces=np.array([[0,2,4],[2,1,4],[1,3,4],[3,0,4],[0,5,2],[2,5,1],[1,5,3],[3,5,0]],dtype='>i4')
+    for h,x in [('lh',-5),('rh',5)]:
+        for kind,rad in [('white',6),('pial',8)]:
+            v=(vertices*rad+np.array([x,0,0])).astype('>f4')
+            (p/'surf'/f'{h}.{kind}').write_bytes(b'\xff\xff\xfecreate\n\n'+struct.pack('>2i',len(v),len(faces))+v.tobytes()+faces.tobytes())
+        a=np.array([[i,0xff00 if i%2 else 0xff] for i in range(6)],dtype='>i4')
+        (p/'label'/f'{h}.aparc.annot').write_bytes(struct.pack('>i',6)+a.tobytes())
+    (p/'scripts/recon-all.done').touch()
+    m=tmp_path/'products.csv';csv_write(m,[dict(dataset='D',site='S',subject_id='001',visit='V',path=str(p))])
+    o=tmp_path/'qc';run_cli('qc','--manifest',m,'--output',o,'--mode','pilot','--workers','1','--local')
+    assert read(o/'SUMMARY.csv')[0]['export_status']=='IMAGES_READY'
+    assert len(list((o/'images').rglob('*.png')))==3
+    with zipfile.ZipFile(o/'PILOT_RETURN.zip') as z:assert z.testzip() is None

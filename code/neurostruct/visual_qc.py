@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Manifest-based visual QC export v0.1.0.  Python 3.8+; numpy + matplotlib.
+"""Manifest-based visual QC export v0.1.0.  Python 3.9+; numpy + matplotlib.
 This is a local montage exporter, NOT FSQC/ENIGMA's validated rating software.
 No automated scientific PASS. Optional numerical QC is an external file.
 References: FreeSurfer CoordinateSystems; Bedford et al. cortical QC in autism;
@@ -54,6 +54,11 @@ def discover(manifest,qc_paths):
     for row in read_products(manifest):
         group=row['dataset']; p=Path(row['path']); groups[group]+=1
         tasks.append(dict(key=group+'__'+p.name, group=group, site=row['site'], uid=row['subject_id'], visit=row['visit'], name=p.name, path=str(p), historical_qc=ref.get(str(p),{})))
+    if len({t['key'] for t in tasks})!=len(tasks): raise ValueError('Ambiguous QC output key; choose distinct dataset/product names')
+    for t in tasks:
+        q=t['historical_qc']
+        for field,key in [('Dataset','group'),('Site','site'),('Subject_ID','uid'),('Visit','visit'),('Product_Name','name')]:
+            if q.get(field) not in (None,'',t[key]): raise ValueError('QC metadata disagrees with manifest: '+t['key']+' '+field)
     return tasks,[dict(group=k,status='OK',count=v) for k,v in sorted(groups.items())]
 
 
@@ -257,6 +262,7 @@ def volume_montage(t1,orig,mask,parc,out,name):
                 if start==3:
                     data=slice2(b,axis,idx)>0
                     if data.any() and not data.all():ax.contour(data.astype(float),levels=[.5],colors=['#6ef5b5'],linewidths=.75)
+                    else:ax.text(.5,.05,'EMPTY / FULL MASK SLICE',ha='center',color='orange',transform=ax.transAxes,fontsize=7)
                 else:
                     lab=slice2(p,axis,idx);rgba=np.zeros(lab.shape+(4,),dtype=np.float32)
                     for k in np.unique(lab):
