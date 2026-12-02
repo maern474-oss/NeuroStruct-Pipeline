@@ -11,8 +11,8 @@
   },
   {
     "path": "CHANGELOG.md",
-    "size": 1786,
-    "sha256": "14be241f858de72fb57c5989afcdcbe530710267c92c54af94008a65da45cf5c"
+    "size": 1949,
+    "sha256": "3b76b4b62543a31150c86a9980887958272ef06a11227a3fba2c4f7bda3db098"
   },
   {
     "path": "CITATION.cff",
@@ -121,8 +121,8 @@
   },
   {
     "path": "docs/README.md",
-    "size": 998,
-    "sha256": "743d4f49d8fee7250d917f74bd31033c5eac6c8003808eb0bc762b11d0ec0416"
+    "size": 1014,
+    "sha256": "10874e382dca0608e28c68dacb7f4996f47468e919526a2a0d20f74d510e622d"
   },
   {
     "path": "docs/REFERENCES.md",
@@ -245,19 +245,9 @@
     "sha256": "f4eddca542f797ee8db2dc3756ff0dcf2584307fc5dfcf38354be093ec40b483"
   },
   {
-    "path": "docs/指标与原理手册.html",
-    "size": 30526,
-    "sha256": "4486e243431d0e65d01d637e7f17aae65297b22c6d60a50cc22aacce0f0087ca"
-  },
-  {
     "path": "docs/指标与原理手册.pdf",
     "size": 2120456,
     "sha256": "aa48e2176850357226218331e0a36e8be321cf6e216a93ecd6bf930bf7a9c5cb"
-  },
-  {
-    "path": "docs/操作手册.html",
-    "size": 49488,
-    "sha256": "cf4366fb46f39a407f008c3f5c0854d1673fe020893aa4186d904962174204fa"
   },
   {
     "path": "docs/操作手册.pdf",
@@ -268,11 +258,6 @@
     "path": "docs/数据字典.csv",
     "size": 22046,
     "sha256": "ab37e6ebbe20a562db3bb8ca83a140ff7d4c845568e6f09b053ed08a0d91bc2f"
-  },
-  {
-    "path": "docs/目视QC手册.html",
-    "size": 29612,
-    "sha256": "e0240d61b188c57db07d96e7f646e25a03bf07ec7a28ff2469e9fb54e5a43ee2"
   },
   {
     "path": "docs/目视QC手册.pdf",
