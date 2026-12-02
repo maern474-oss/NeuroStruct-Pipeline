@@ -1,5 +1,7 @@
 # 0.1.0-alpha.3
 
+- Documentation-only cleanup: remove three HTML manual sources from the current branch; retain PDFs, figures, and dictionary. No code or package version changes.
+
 - Integrate three teaching manuals and reference dictionary with simple names.
 - Reject ambiguous CSVs and pre-linked database inputs; check QC manifest identity; strengthen required reconstruction outputs and thread setup; flag missing or abnormal final Euler.
 - Retain underlying morphometry and curvature parsers, render geometry, and research decisions.
